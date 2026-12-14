@@ -4427,9 +4427,10 @@ def cheb1ord(wp, ws, gpass, gstop, analog=False, fs=None):
     ord : int
         The lowest order for a Chebyshev type I filter that meets specs.
     wn : ndarray or float
-        The Chebyshev natural frequency (the "3dB frequency") for use with
-        `cheby1` to give filter results. If `fs` is specified,
-        this is in the same units, and `fs` must also be passed to `cheby1`.
+        The critical frequencies to pass to `cheby1`, where the
+        passband loss reaches `gpass` dB. If `fs` is specified, these
+        frequencies use the same units, and `fs` must also be passed to
+        `cheby1`.
 
     See Also
     --------
@@ -4521,9 +4522,10 @@ def cheb2ord(wp, ws, gpass, gstop, analog=False, fs=None):
     ord : int
         The lowest order for a Chebyshev type II filter that meets specs.
     wn : ndarray or float
-        The Chebyshev natural frequency (the "3dB frequency") for use with
-        `cheby2` to give filter results. If `fs` is specified,
-        this is in the same units, and `fs` must also be passed to `cheby2`.
+        The critical frequencies to pass to `cheby2`, where the
+        stopband attenuation reaches `gstop` dB. If `fs` is specified, these
+        frequencies use the same units, and `fs` must also be passed to
+        `cheby2`.
 
     See Also
     --------
@@ -4647,9 +4649,10 @@ def ellipord(wp, ws, gpass, gstop, analog=False, fs=None):
     ord : int
         The lowest order for an Elliptic (Cauer) filter that meets specs.
     wn : ndarray or float
-        The Chebyshev natural frequency (the "3dB frequency") for use with
-        `ellip` to give filter results. If `fs` is specified,
-        this is in the same units, and `fs` must also be passed to `ellip`.
+        The critical frequencies to pass to `ellip`, where the
+        passband loss reaches `gpass` dB. If `fs` is specified, these
+        frequencies use the same units, and `fs` must also be passed to
+        `ellip`.
 
     See Also
     --------
