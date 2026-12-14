@@ -7141,11 +7141,19 @@ class gibrat_gen(rv_continuous):
 
         f(x) = \frac{1}{x \sqrt{2\pi}} \exp(-\frac{1}{2} (\log(x))^2)
 
-    for :math:`x >= 0`.
+    for :math:`x > 0`. The density is zero at :math:`x = 0`.
 
-    `gibrat` is a special case of `lognorm` with ``s=1``.
+    `gibrat` is the lognormal distribution [1]_ with shape parameter
+    :math:`\sigma = 1`, location :math:`\theta = 0`, and scale :math:`m = 1`
+    in its standardized form. In SciPy this is equivalent to ``lognorm(s=1)``.
 
     %(after_notes)s
+
+    References
+    ----------
+    .. [1] NIST/SEMATECH e-Handbook of Statistical Methods, "Lognormal
+           Distribution", section 1.3.6.6.9.
+           https://www.itl.nist.gov/div898/handbook/eda/section3/eda3669.htm
 
     %(example)s
 
