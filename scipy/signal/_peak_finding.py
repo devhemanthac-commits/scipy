@@ -823,13 +823,16 @@ def find_peaks(x, height=None, threshold=None, distance=None,
         neighbouring peaks. Smaller peaks are removed first until the condition
         is fulfilled for all remaining peaks.
     prominence : number or ndarray or sequence, optional
-        Required prominence of peaks. Either a number, ``None``, an array
-        matching `x` or a 2-element sequence of the former. The first
-        element is always interpreted as the minimal and the second, if
-        supplied, as the maximal required prominence.
+        Required prominence, the vertical difference between a peak and its
+        lowest contour line (see `peak_prominences`). Either a number,
+        ``None``, an array matching `x` or a 2-element sequence of the former.
+        The first element is the minimum and the second, if supplied, is the
+        maximum required prominence.
     width : number or ndarray or sequence, optional
-        Required width of peaks in samples. Either a number, ``None``, an array
-        matching `x` or a 2-element sequence of the former. The first
+        Required width of an individual peak in samples, measured at the
+        height set by `rel_height` (see `peak_widths`). Unlike `distance`, this
+        does not measure the spacing between peaks. Either a number, ``None``,
+        an array matching `x` or a 2-element sequence of the former. The first
         element is always interpreted as the minimal and the second, if
         supplied, as the maximal required width.
     wlen : int, optional
@@ -837,9 +840,10 @@ def find_peaks(x, height=None, threshold=None, distance=None,
         one of the arguments `prominence` or `width` is given. See argument
         `wlen` in `peak_prominences` for a full description of its effects.
     rel_height : float, optional
-        Used for calculation of the peaks width, thus it is only used if `width`
-        is given. See argument  `rel_height` in `peak_widths` for a full
-        description of its effects.
+        Fraction of the prominence subtracted from the peak height to choose
+        the width measurement level. The default measures the width at half
+        prominence, not half the absolute peak height. Only used when `width`
+        is given; see `peak_widths`.
     plateau_size : number or ndarray or sequence, optional
         Required size of the flat top of peaks in samples. Either a number,
         ``None``, an array matching `x` or a 2-element sequence of the former.
@@ -935,6 +939,21 @@ def find_peaks(x, height=None, threshold=None, distance=None,
 
     Examples
     --------
+    A raised baseline illustrates why width at half prominence differs from
+    width at half the peak's absolute height. The peak below has height 7 and
+    prominence 4, so the default width is measured at height 5:
+
+    >>> from scipy.signal import find_peaks
+    >>> peaks, properties = find_peaks([3, 5, 7, 5, 3], width=(None, None))
+    >>> peaks.tolist()
+    [2]
+    >>> properties["prominences"].tolist()
+    [4.0]
+    >>> properties["width_heights"].tolist()
+    [5.0]
+    >>> properties["widths"].tolist()
+    [2.0]
+
     To demonstrate this function's usage we use a signal `x` supplied with
     SciPy (see `scipy.datasets.electrocardiogram`). Let's find all peaks (local
     maxima) in `x` whose amplitude lies above 0.
